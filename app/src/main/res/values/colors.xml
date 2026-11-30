@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_background">#000000</color>
+    <color name="sl_bg_top">#05030F</color>
+    <color name="sl_bg_mid">#14083A</color>
+    <color name="sl_bg_bottom">#0B1A4A</color>
+    <color name="sl_blue">#40B0FF</color>
+    <color name="sl_purple">#BE50FF</color>
+    <color name="sl_text">#FFFFFFFF</color>
+    <color name="sl_text_dim">#B3FFFFFF</color>
+    <color name="sl_tile">#40000000</color>
+    <color name="sl_tile_focus">#59FFFFFF</color>
+</resources>

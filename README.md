@@ -1,0 +1,48 @@
+# Shenlong Launcher
+
+Launcher de inicio para **Android TV, TV Box, proyectores Android, tablets y móviles** (Android 5.0+ / API 21).
+Interfaz moderna en **Jetpack Compose**: cristal translúcido, bordes de **neón multicolor** animados y filas por categoría.
+
+## Interfaz
+- **Barra superior**: reloj con degradado, fecha, estado de red y botón *Ajustes*.
+- **Filas** (solo aparecen si tienen apps): Recientes · Favoritas · Juegos · Streaming · Herramientas · Todas las apps.
+- **Mosaicos 16:9**: usan el banner de la app (Android TV) y, si no tiene, su ícono sobre un degradado de color.
+- **Neón multicolor**: cada app recibe un color distinto (cian, magenta, lima, naranja, morado, azul, amarillo, verde, rosa). Al enfocar: zoom, halo y borde animado. En Ajustes puedes fijar un solo color.
+- **Control remoto**: flechas para moverte, OK para abrir, **mantener OK** (o tecla MENÚ, o pulsación larga con el dedo) para el menú de la app: abrir, favorita, información, ocultar, desinstalar. Atrás vuelve al inicio de la lista.
+
+## Panel lateral de ajustes
+Pulsa el botón **Ajustes** (arriba a la derecha). El panel **se desliza desde la derecha** y la pantalla se oscurece detrás. Dentro, la lista **se desplaza hacia arriba/abajo** con el D-pad (o con el dedo) y se cierra con **Atrás** o tocando fuera. Incluye: fondos, brillo del velo, color neón, reloj 12/24 h, restaurar apps ocultas, liberar memoria, definir launcher predeterminado, red y sistema.
+
+## Fondos
+Integrados en el APK (carpeta `app/src/main/res/raw`):
+- **5 imágenes**: Nebulosa, Synthwave, Ciudad neón, Aurora, Energía.
+- **5 videos en bucle (8 s, 720p, sin audio)**: Aurora, Synthwave drive, Lluvia neón, Túnel neón, Plasma.
+- Además: **archivo del dispositivo** (selector del sistema), **URL** (jpg/png/mp4/webm/m3u8…) o degradado sin imagen.
+- El video se pausa al salir del launcher para no gastar recursos.
+
+### Añadir más fondos integrados
+1. Copia el archivo a `app/src/main/res/raw/` (nombre en minúsculas, p. ej. `bg_vid_6.mp4`) y una miniatura 320×180 a `res/drawable-nodpi/` (`thumb_vid_6.jpg`).
+2. Añade su nombre en `res/values/strings.xml` y `values-es/strings.xml`.
+3. Agrégalo a la lista `images` o `videos` en `Builtin.kt`.
+Recomendado para video: H.264/MP4 perfil Main, 1280×720, 24–30 fps, sin audio.
+
+## Compilar y firmar en GitHub Actions
+`.github/workflows/build.yml` compila con tu firma para que cada versión se instale **encima** de la anterior (misma firma + `versionCode` = número de ejecución, siempre sube).
+1. Crea tu keystore una sola vez y **guárdalo bien**:
+   `keytool -genkeypair -v -keystore shenlong.jks -alias shenlong -keyalg RSA -keysize 2048 -validity 10000`
+2. Base64: `base64 -w0 shenlong.jks` (Mac: `base64 -i shenlong.jks`).
+3. En GitHub, *Settings > Secrets and variables > Actions*: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+4. Push a `main` (APK en *Artifacts*) o tag `v1.0.0` (APK en *Releases*).
+
+Compilar en local: abre la carpeta en Android Studio (Koala o superior) → *Build > Build APK(s)*.
+
+## Instalar y fijar como launcher
+- TV Box / proyector: instala el APK, pulsa HOME → "Shenlong Launcher" → "Siempre". Si no pregunta: Ajustes > Establecer como launcher predeterminado.
+- ADB: `adb install -r ShenlongLauncher.apk`
+
+## Logo
+En `logo/`: ícono, logo con texto, banner de TV (1280×720) e ícono de Play Store. Ya integrados en `res` (mipmap, ícono adaptativo y banner de Android TV).
+
+## Notas
+- Muchos Android TV no traen selector de archivos: usa la opción de **URL** o los fondos integrados.
+- Los videos usan `MediaPlayer` del sistema (sin dependencias extra).
