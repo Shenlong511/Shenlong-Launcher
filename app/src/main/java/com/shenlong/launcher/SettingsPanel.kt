@@ -126,7 +126,7 @@ fun SettingsPanel(state: LauncherState, actions: HomeActions, panelWidth: Dp, on
                 ChipRow(
                     listOf(stringResource(R.string.layout_rows), stringResource(R.string.layout_drawer)),
                     state.layout, c[0]
-                ) { state.setLayout(it) }
+                ) { state.updateLayout(it) }
             }
             item {
                 ActionRow(

@@ -33,7 +33,7 @@ class LauncherState(private val prefs: Prefs) {
     var network by mutableStateOf("")
         private set
 
-    fun setLayout(v: Int) {
+    fun updateLayout(v: Int) {
         layout = v
         prefs.layout = v
     }
