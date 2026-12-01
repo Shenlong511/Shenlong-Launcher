@@ -128,6 +128,14 @@ fun SettingsPanel(state: LauncherState, actions: HomeActions, panelWidth: Dp, on
                     state.layout, c[0]
                 ) { state.updateLayout(it) }
             }
+            item { Caption(stringResource(R.string.set_rows_size)) }
+            item {
+                val values = listOf(25, 35, 50, 100)
+                ChipRow(
+                    listOf("25%", "35%", "50%", stringResource(R.string.rows_full)),
+                    values.indexOf(state.rowsPct), c[2]
+                ) { state.updateRowsPct(values[it]) }
+            }
             item {
                 ActionRow(
                     stringResource(R.string.set_24h),

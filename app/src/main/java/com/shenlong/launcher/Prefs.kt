@@ -41,6 +41,11 @@ class Prefs(context: Context) {
         get() = sp.getInt("accent", 0)
         set(v) { sp.edit().putInt("accent", v).apply() }
 
+    /** Porcentaje de pantalla que ocupan las categorías: 25, 35, 50 o 100 (completo) */
+    var rowsPct: Int
+        get() = sp.getInt("rows_pct", 25)
+        set(v) { sp.edit().putInt("rows_pct", v).apply() }
+
     /** 0 = filas por categoría, 1 = cajón de apps (drawer) */
     var layout: Int
         get() = sp.getInt("layout", LAYOUT_ROWS)

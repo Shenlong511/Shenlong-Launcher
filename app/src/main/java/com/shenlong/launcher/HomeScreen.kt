@@ -96,7 +96,7 @@ data class Dims(
     val pad: Dp,            // margen horizontal
     val cols: Int,          // columnas del cajón de apps
     val isTv: Boolean,
-    val flat: Boolean = false   // TV/tablet horizontal: filas sin panel, ocupan solo la mitad inferior
+    val flat: Boolean = false   // categorías < 100 %: filas sin panel, pegadas abajo (ver Ajustes)
 )
 
 private data class Section(val key: String, val titleRes: Int, val apps: List<AppEntry>)
@@ -169,15 +169,19 @@ fun HomeScreen(state: LauncherState, actions: HomeActions) {
         val compact = maxWidth < 600.dp
         val short = maxHeight < 480.dp
         val pad = if (compact) 18.dp else if (short) 36.dp else 48.dp
-        // TV / tablet horizontal: las categorías ocupan ~25 % de la pantalla (abajo) y el fondo el 75 %
-        val flat = isTv || (!compact && !short)
-        val tileW = when {
-            flat -> minOf(190.dp, maxOf(100.dp, ((maxHeight * 0.25f) - 70.dp) / 0.5625f))
-            compact -> 132.dp
-            short -> 150.dp
-            else -> 190.dp
+        // Tamaño de las categorías (Ajustes): 25 / 35 / 50 % de la pantalla, o 100 = completo.
+        // Si es menor a 100 se muestran sin paneles, pegadas abajo, y los mosaicos se ajustan
+        // para que quepa una fila; el resto de la pantalla es fondo despejado.
+        val pct = state.rowsPct
+        val flat = pct < 100
+        val baseTile = if (compact) 132.dp else if (short) 150.dp else 190.dp
+        val minTile = if (compact || short) 84.dp else 100.dp
+        val tileW = if (flat) {
+            minOf(baseTile, maxOf(minTile, ((maxHeight * (pct / 100f)) - 70.dp) / 0.5625f))
+        } else {
+            baseTile
         }
-        val rowArea = maxOf(maxHeight * 0.25f, tileW * 0.5625f + 70.dp)
+        val rowArea = maxOf(maxHeight * (pct / 100f), tileW * 0.5625f + 70.dp)
         val cellW = if (compact) 88.dp else 120.dp
         val cols = ((maxWidth - pad * 2) / cellW).toInt().coerceAtLeast(3)
         val dims = Dims(compact, tileW, pad, cols, isTv, flat = flat)
@@ -223,7 +227,7 @@ fun HomeScreen(state: LauncherState, actions: HomeActions) {
                     .fillMaxSize()
                     .background(
                         if (dims.flat) Brush.verticalGradient(
-                            0f to Color(0x40000000), 0.7f to Color(0x00000000), 1f to Color(0xB8000000)
+                            0f to Color(0x40000000), (0.95f - pct / 100f).coerceAtLeast(0.2f) to Color(0x00000000), 1f to Color(0xB8000000)
                         ) else Brush.verticalGradient(
                             listOf(Color(0x40000000), Color(0x00000000), Color(0x4D000000))
                         )
@@ -526,7 +530,7 @@ private fun SectionRow(
         }
         LazyRow(
             state = rowState,
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = if (dims.compact) 10.dp else 14.dp),
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = if (dims.flat) 6.dp else if (dims.compact) 10.dp else 14.dp),
             horizontalArrangement = Arrangement.spacedBy(if (dims.compact) 14.dp else 20.dp)
         ) {
             items(section.apps, key = { it.pkg }) { app ->

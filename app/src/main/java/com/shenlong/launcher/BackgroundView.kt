@@ -232,7 +232,20 @@ class BackgroundView @JvmOverloads constructor(
         fitCenterCrop()
     }
 
+    // Con Compose esta vista se crea DESPUÉS de onResume(), así que no basta con que la actividad
+    // llame a resume(): la vista se activa sola cuando su ventana está visible.
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (windowVisibility == View.VISIBLE) resume()
+    }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == View.VISIBLE) resume() else pause()
+    }
+
     override fun onDetachedFromWindow() {
+        active = false
         releasePlayer()
         super.onDetachedFromWindow()
     }

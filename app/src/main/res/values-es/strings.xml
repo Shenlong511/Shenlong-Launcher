@@ -65,4 +65,6 @@
     <string name="search_hint">Buscar apps…</string>
     <string name="drawer_empty_hint">Aquí aparecerán tus apps favoritas y recientes.\nAbre el cajón de apps, mantén pulsada una app y elige Añadir a favoritas.</string>
     <string name="close">Cerrar</string>
+    <string name="set_rows_size">Tamaño de las categorías (alto de pantalla)</string>
+    <string name="rows_full">Completo</string>
 </resources>
