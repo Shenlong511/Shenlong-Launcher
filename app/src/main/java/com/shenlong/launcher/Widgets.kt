@@ -37,6 +37,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -49,6 +50,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -63,13 +65,14 @@ fun T(
     bold: Boolean = false,
     maxLines: Int = 1,
     modifier: Modifier = Modifier,
-    brush: Brush? = null
+    brush: Brush? = null,
+    align: TextAlign? = null
 ) {
     val weight = if (bold) FontWeight.Bold else FontWeight.Normal
     val style = if (brush != null) {
-        TextStyle(brush = brush, fontSize = size.sp, fontWeight = weight)
+        TextStyle(brush = brush, fontSize = size.sp, fontWeight = weight, textAlign = align ?: TextAlign.Unspecified, shadow = Shadow(Color(0x99000000), Offset(0f, 2f), 6f))
     } else {
-        TextStyle(color = color, fontSize = size.sp, fontWeight = weight)
+        TextStyle(color = color, fontSize = size.sp, fontWeight = weight, textAlign = align ?: TextAlign.Unspecified, shadow = Shadow(Color(0x99000000), Offset(0f, 2f), 6f))
     }
     BasicText(
         text = text,
@@ -241,6 +244,35 @@ fun BoxScope.CheckBadge(color: Color) {
                 lineTo(size.width * 0.95f, size.height * 0.1f)
             }
             drawPath(p, Color.Black, style = Stroke(2.2.dp.toPx()))
+        }
+    }
+}
+
+/** Panel de cristal translúcido: deja ver el fondo a través. */
+fun Modifier.glassPanel(shape: androidx.compose.ui.graphics.Shape): Modifier =
+    this
+        .clip(shape)
+        .background(Color(0x33000000), shape)
+        .background(Brush.verticalGradient(listOf(Color(0x2EFFFFFF), Color(0x0FFFFFFF))), shape)
+        .border(1.dp, Color(0x40FFFFFF), shape)
+
+/** Cuadrícula 3x3 multicolor (el mismo motivo del logo) para el botón de "todas las apps". */
+@Composable
+fun AppsGridIcon(iconSize: Dp) {
+    Canvas(Modifier.size(iconSize)) {
+        val gap = size.width * 0.08f
+        val cell = (size.width - gap * 2) / 3f
+        var k = 0
+        for (r in 0..2) {
+            for (c in 0..2) {
+                drawRoundRect(
+                    color = Neon.colors[k % Neon.colors.size],
+                    topLeft = Offset(c * (cell + gap), r * (cell + gap)),
+                    size = Size(cell, cell),
+                    cornerRadius = CornerRadius(cell * 0.28f)
+                )
+                k++
+            }
         }
     }
 }

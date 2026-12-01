@@ -26,8 +26,52 @@ class LauncherState(private val prefs: Prefs) {
         private set
     var recents by mutableStateOf(prefs.recents)
         private set
+    var layout by mutableStateOf(prefs.layout)
+        private set
+    var order by mutableStateOf(prefs.order)
+        private set
     var network by mutableStateOf("")
         private set
+
+    fun setLayout(v: Int) {
+        layout = v
+        prefs.layout = v
+    }
+
+    fun toggleLayout() {
+        layout = if (layout == Prefs.LAYOUT_ROWS) Prefs.LAYOUT_DRAWER else Prefs.LAYOUT_ROWS
+        prefs.layout = layout
+    }
+
+    /**
+     * Mueve [pkg] intercambiando su posición con la app situada [delta] lugares después
+     * dentro de la fila mostrada ([rowPkgs]). Favoritas guarda su propio orden;
+     * el resto de filas y el cajón comparten el orden global.
+     */
+    fun move(pkg: String, delta: Int, rowKey: String, rowPkgs: List<String>) {
+        val i = rowPkgs.indexOf(pkg)
+        val j = i + delta
+        if (i < 0 || j !in rowPkgs.indices) return
+        val other = rowPkgs[j]
+        if (rowKey == "favs") {
+            val l = favorites.toMutableList()
+            swap(l, pkg, other)
+            favorites = l
+            prefs.favorites = l
+        } else {
+            val base = order.toMutableList()
+            for (a in apps) if (a.pkg !in base) base.add(a.pkg)
+            swap(base, pkg, other)
+            order = base
+            prefs.order = base
+        }
+    }
+
+    private fun swap(l: MutableList<String>, a: String, b: String) {
+        val x = l.indexOf(a)
+        val y = l.indexOf(b)
+        if (x >= 0 && y >= 0) { l[x] = b; l[y] = a }
+    }
 
     fun setBackground(mode: Int, source: String?) {
         bgMode = mode; bgSource = source

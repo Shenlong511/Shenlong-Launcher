@@ -55,4 +55,14 @@
     <string name="bg_vid_4">Neon tunnel (video)</string>
     <string name="bg_vid_5">Plasma (video)</string>
     <string name="color_multi">Multicolor</string>
+    <string name="move">Move</string>
+    <string name="move_done">Done</string>
+    <string name="move_hint">Moving %s</string>
+    <string name="set_layout">Home layout</string>
+    <string name="layout_rows">Rows (categories)</string>
+    <string name="layout_drawer">App drawer</string>
+    <string name="drawer_open">All apps (%d)</string>
+    <string name="search_hint">Search apps…</string>
+    <string name="drawer_empty_hint">Your favorites and recent apps will appear here.\nOpen the app drawer, long-press an app and choose Add to favorites.</string>
+    <string name="close">Close</string>
 </resources>

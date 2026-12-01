@@ -55,4 +55,14 @@
     <string name="bg_vid_4">Túnel neón (video)</string>
     <string name="bg_vid_5">Plasma (video)</string>
     <string name="color_multi">Multicolor</string>
+    <string name="move">Mover</string>
+    <string name="move_done">Listo</string>
+    <string name="move_hint">Moviendo %s</string>
+    <string name="set_layout">Diseño de inicio</string>
+    <string name="layout_rows">Filas (categorías)</string>
+    <string name="layout_drawer">Cajón de apps</string>
+    <string name="drawer_open">Todas las apps (%d)</string>
+    <string name="search_hint">Buscar apps…</string>
+    <string name="drawer_empty_hint">Aquí aparecerán tus apps favoritas y recientes.\nAbre el cajón de apps, mantén pulsada una app y elige Añadir a favoritas.</string>
+    <string name="close">Cerrar</string>
 </resources>

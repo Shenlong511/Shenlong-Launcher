@@ -5,6 +5,9 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Matrix
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.os.Build
 import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
 import android.net.Uri
@@ -57,6 +60,17 @@ class BackgroundView @JvmOverloads constructor(
         addView(texture, lp())
         addView(dimView, lp())
         texture.surfaceTextureListener = this
+    }
+
+    private var blurred = false
+
+    /** Desenfoca el fondo (Android 12+) mientras está abierto el cajón de apps. */
+    fun setBlur(on: Boolean) {
+        if (on == blurred) return
+        blurred = on
+        if (Build.VERSION.SDK_INT >= 31) {
+            setRenderEffect(if (on) RenderEffect.createBlurEffect(26f, 26f, Shader.TileMode.CLAMP) else null)
+        }
     }
 
     fun setDim(percent: Int) {

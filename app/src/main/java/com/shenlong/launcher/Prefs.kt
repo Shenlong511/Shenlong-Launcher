@@ -14,6 +14,8 @@ class Prefs(context: Context) {
         const val BG_IMAGE = 1
         const val BG_VIDEO = 2
         const val MAX_RECENTS = 12
+        const val LAYOUT_ROWS = 0
+        const val LAYOUT_DRAWER = 1
     }
 
     /** 0 = degradado, 1 = imagen, 2 = video en bucle. Por defecto: primer fondo integrado. */
@@ -38,6 +40,16 @@ class Prefs(context: Context) {
     var accent: Int
         get() = sp.getInt("accent", 0)
         set(v) { sp.edit().putInt("accent", v).apply() }
+
+    /** 0 = filas por categoría, 1 = cajón de apps (drawer) */
+    var layout: Int
+        get() = sp.getInt("layout", LAYOUT_ROWS)
+        set(v) { sp.edit().putInt("layout", v).apply() }
+
+    /** Orden personalizado de las apps (las que no aparecen van al final, por nombre) */
+    var order: List<String>
+        get() = readList("order")
+        set(v) = writeList("order", v)
 
     var favorites: List<String>
         get() = readList("favorites")

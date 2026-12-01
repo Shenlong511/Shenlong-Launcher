@@ -3,12 +3,17 @@
 Launcher de inicio para **Android TV, TV Box, proyectores Android, tablets y móviles** (Android 5.0+ / API 21).
 Interfaz moderna en **Jetpack Compose**: cristal translúcido, bordes de **neón multicolor** animados y filas por categoría.
 
-## Interfaz
-- **Barra superior**: reloj con degradado, fecha, estado de red y botón *Ajustes*.
-- **Filas** (solo aparecen si tienen apps): Recientes · Favoritas · Juegos · Streaming · Herramientas · Todas las apps.
-- **Mosaicos 16:9**: usan el banner de la app (Android TV) y, si no tiene, su ícono sobre un degradado de color.
-- **Neón multicolor**: cada app recibe un color distinto (cian, magenta, lima, naranja, morado, azul, amarillo, verde, rosa). Al enfocar: zoom, halo y borde animado. En Ajustes puedes fijar un solo color.
-- **Control remoto**: flechas para moverte, OK para abrir, **mantener OK** (o tecla MENÚ, o pulsación larga con el dedo) para el menú de la app: abrir, favorita, información, ocultar, desinstalar. Atrás vuelve al inicio de la lista.
+## Interfaz (v2.0)
+El fondo siempre se ve: sin velo oscuro, y las categorías son **paneles de cristal translúcido** encima.
+- **Barra superior**: reloj con degradado, fecha, estado de red y botón *Ajustes* (en móvil vertical se reparte en dos líneas para que todo quepa).
+- **Dos diseños de inicio** (Ajustes > Diseño de inicio):
+  - **Filas**: Recientes · Favoritas · Juegos · Streaming · Herramientas · Todas las apps, cada una en su panel de cristal.
+  - **Cajón de apps (drawer)**: pantalla limpia con solo el fondo y un **dock de cristal** con tus favoritas y el botón de cuadrícula multicolor. Tocar el botón, pulsar OK o **deslizar el dock hacia arriba** abre el cajón: rejilla de todas las apps sobre el fondo desenfocado (Android 12+), con **búsqueda** en móvil/tablet. Se cierra con Atrás, el botón *Cerrar* o deslizando hacia abajo.
+- **Android TV / tablet horizontal**: mismo aspecto de siempre (mosaicos grandes, sin paneles), pero las categorías ocupan solo el **25 % inferior** de la pantalla y el fondo el 75 % restante (el tamaño de los mosaicos se ajusta a ese espacio); un degradado suave detrás de las filas mantiene la lectura. El cristal translúcido por categoría se usa en el celular.
+- **Mosaicos**: usan el banner 16:9 de la app (Android TV) o su ícono sobre un degradado de cristal con su color. Tamaño adaptable (móvil vertical, horizontal, tablet, TV).
+- **Neón multicolor**: cada app tiene su color (cian, magenta, lima, naranja, morado, azul, amarillo, verde, rosa). Al enfocar: zoom, halo y borde animado. En Ajustes puedes fijar un solo color.
+- **Control remoto**: flechas para moverte, OK para abrir, **mantener OK** (o MENÚ, o pulsación larga con el dedo) abre el menú de la app: abrir, favorita, **mover**, información, ocultar, desinstalar. El menú se desplaza si no cabe en pantalla.
+- **Mover apps**: elige *Mover*; con las flechas del control remoto (o los botones ◀ ▶ ▲ ▼ en pantalla) cambias su posición y confirmas con *Listo* u OK. El orden se guarda.
 
 ## Panel lateral de ajustes
 Pulsa el botón **Ajustes** (arriba a la derecha). El panel **se desliza desde la derecha** y la pantalla se oscurece detrás. Dentro, la lista **se desplaza hacia arriba/abajo** con el D-pad (o con el dedo) y se cierra con **Atrás** o tocando fuera. Incluye: fondos, brillo del velo, color neón, reloj 12/24 h, restaurar apps ocultas, liberar memoria, definir launcher predeterminado, red y sistema.

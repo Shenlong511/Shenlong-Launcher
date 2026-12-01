@@ -46,6 +46,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -57,7 +58,7 @@ import kotlinx.coroutines.delay
  * verticalmente con el D-pad (arriba/abajo) o con el dedo. Atrás lo cierra.
  */
 @Composable
-fun SettingsPanel(state: LauncherState, actions: HomeActions, onClose: () -> Unit) {
+fun SettingsPanel(state: LauncherState, actions: HomeActions, panelWidth: Dp, onClose: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         delay(320)
@@ -74,8 +75,8 @@ fun SettingsPanel(state: LauncherState, actions: HomeActions, onClose: () -> Uni
     Box(
         Modifier
             .fillMaxHeight()
-            .width(480.dp)
-            .background(Brush.horizontalGradient(listOf(Color(0xF00C0720), Color(0xFA150B33))))
+            .width(panelWidth)
+            .background(Brush.horizontalGradient(listOf(Color(0xE60C0720), Color(0xF0150B33))))
             .drawBehind {
                 drawRect(Brush.verticalGradient(Neon.colors), size = Size(3.dp.toPx(), size.height))
             }
@@ -120,6 +121,13 @@ fun SettingsPanel(state: LauncherState, actions: HomeActions, onClose: () -> Uni
                 )
             }
             item { NeonSwatches(state) }
+            item { Caption(stringResource(R.string.set_layout)) }
+            item {
+                ChipRow(
+                    listOf(stringResource(R.string.layout_rows), stringResource(R.string.layout_drawer)),
+                    state.layout, c[0]
+                ) { state.setLayout(it) }
+            }
             item {
                 ActionRow(
                     stringResource(R.string.set_24h),
