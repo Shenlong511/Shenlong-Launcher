@@ -175,6 +175,17 @@ class BackgroundView @JvmOverloads constructor(
             }
             mp.isLooping = true
             mp.setVolume(0f, 0f)
+            // Respaldo: algunos proyectores/TV boxes ignoran isLooping y se quedan en el último cuadro.
+            mp.setOnCompletionListener { m ->
+                if (player === m && active) {
+                    try {
+                        m.seekTo(0)
+                        m.start()
+                    } catch (_: Exception) {
+                        startVideo()
+                    }
+                }
+            }
             mp.setOnVideoSizeChangedListener { _, w, h ->
                 videoW = w
                 videoH = h

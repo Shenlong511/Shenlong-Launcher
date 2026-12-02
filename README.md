@@ -7,6 +7,7 @@ Interfaz moderna en **Jetpack Compose**: cristal translúcido, bordes de **neón
 - **Corrección del video de fondo**: en la versión Compose el video no arrancaba porque la vista de fondo se crea después de `onResume` y nunca se activaba. Ahora se activa/pausa sola según la visibilidad de la ventana (también para videos por URL).
 - **Tamaño de las categorías** (Ajustes > Apariencia): **25 % (por defecto)**, 35 %, 50 % o Completo, en cualquier dispositivo (móvil horizontal incluido). Con menos de 100 % las filas van sin paneles, pegadas abajo, y los mosaicos se ajustan para que quepa una fila.
 - Revisión general del código.
+- **v2.1.1**: el video en bucle ahora se reinicia por software al terminar (proyectores/TV boxes que ignoraban el bucle automático y dejaban el video detenido).
 
 ## Interfaz (v2.0)
 El fondo siempre se ve: sin velo oscuro, y las categorías son **paneles de cristal translúcido** encima.
