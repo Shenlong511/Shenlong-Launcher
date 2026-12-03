@@ -3,6 +3,10 @@
 Launcher de inicio para **Android TV, TV Box, proyectores Android, tablets y móviles** (Android 5.0+ / API 21).
 Interfaz moderna en **Jetpack Compose**: cristal translúcido, bordes de **neón multicolor** animados y filas por categoría.
 
+## Novedades de la v2.2
+- **Video en bucle con ExoPlayer (Media3)**: reemplaza al MediaPlayer del sistema, que en algunos proyectores/TV boxes ignoraba el bucle y dejaba el video congelado.
+- **Ajustes > Apoyar el proyecto**: muestra la imagen de donación y botones para copiar el número de cuenta y la CLABE SPEI.
+
 ## Novedades de la v2.1
 - **Corrección del video de fondo**: en la versión Compose el video no arrancaba porque la vista de fondo se crea después de `onResume` y nunca se activaba. Ahora se activa/pausa sola según la visibilidad de la ventana (también para videos por URL).
 - **Tamaño de las categorías** (Ajustes > Apariencia): **25 % (por defecto)**, 35 %, 50 % o Completo, en cualquier dispositivo (móvil horizontal incluido). Con menos de 100 % las filas van sin paneles, pegadas abajo, y los mosaicos se ajustan para que quepa una fila.
@@ -56,4 +60,4 @@ En `logo/`: ícono, logo con texto, banner de TV (1280×720) e ícono de Play St
 
 ## Notas
 - Muchos Android TV no traen selector de archivos: usa la opción de **URL** o los fondos integrados.
-- Los videos usan `MediaPlayer` del sistema (sin dependencias extra).
+- Los videos usan ExoPlayer (`androidx.media3:media3-exoplayer`).

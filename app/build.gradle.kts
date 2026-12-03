@@ -13,7 +13,7 @@ android {
         targetSdk = 34
         // En GitHub Actions: VERSION_CODE = github.run_number (sube solo en cada build)
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "2.1.1"
+        versionName = System.getenv("VERSION_NAME") ?: "2.2.0"
     }
 
     // Firma propia: se lee de variables de entorno (secretos de GitHub).
@@ -58,4 +58,5 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.animation:animation")
+    implementation("androidx.media3:media3-exoplayer:1.3.1")
 }

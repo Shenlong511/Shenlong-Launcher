@@ -67,4 +67,9 @@
     <string name="close">Cerrar</string>
     <string name="set_rows_size">Tamaño de las categorías (alto de pantalla)</string>
     <string name="rows_full">Completo</string>
+    <string name="donate">Apoyar el proyecto</string>
+    <string name="donate_sub">Datos de donación · copiar cuentas</string>
+    <string name="donate_copy_card">Copiar número de cuenta</string>
+    <string name="donate_copy_clabe">Copiar CLABE SPEI</string>
+    <string name="copied">Copiado</string>
 </resources>

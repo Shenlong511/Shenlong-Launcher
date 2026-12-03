@@ -9,7 +9,6 @@ import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.os.Build
 import android.graphics.SurfaceTexture
-import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -21,6 +20,11 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
+import androidx.media3.exoplayer.ExoPlayer
 import java.io.InputStream
 import java.net.URL
 
@@ -44,7 +48,7 @@ class BackgroundView @JvmOverloads constructor(
     }
 
     private val main = Handler(Looper.getMainLooper())
-    private var player: MediaPlayer? = null
+    private var player: ExoPlayer? = null
     private var surface: Surface? = null
     private var mode = Prefs.BG_DEFAULT
     private var source: String? = null
@@ -166,44 +170,37 @@ class BackgroundView @JvmOverloads constructor(
         val s = surface ?: return // se reintenta en onSurfaceTextureAvailable
         releasePlayer()
         try {
-            val mp = MediaPlayer()
-            mp.setSurface(s)
-            if (src.startsWith("http://") || src.startsWith("https://")) {
-                mp.setDataSource(src)
-            } else {
-                mp.setDataSource(context, Uri.parse(src))
-            }
-            mp.isLooping = true
-            mp.setVolume(0f, 0f)
-            // Respaldo: algunos proyectores/TV boxes ignoran isLooping y se quedan en el último cuadro.
-            mp.setOnCompletionListener { m ->
-                if (player === m && active) {
-                    try {
-                        m.seekTo(0)
-                        m.start()
-                    } catch (_: Exception) {
-                        startVideo()
+            // ExoPlayer maneja el bucle por software: funciona en proyectores/TV boxes donde
+            // el MediaPlayer del sistema ignora isLooping y se congela al terminar.
+            val p = ExoPlayer.Builder(context).build()
+            p.setVideoSurface(s)
+            p.volume = 0f
+            p.repeatMode = Player.REPEAT_MODE_ONE
+            p.addListener(object : Player.Listener {
+                override fun onVideoSizeChanged(videoSize: VideoSize) {
+                    videoW = (videoSize.width * videoSize.pixelWidthHeightRatio).toInt()
+                    videoH = videoSize.height
+                    fitCenterCrop()
+                }
+
+                override fun onRenderedFirstFrame() {
+                    if (player === p) texture.alpha = 1f
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    main.post {
+                        if (player !== p) return@post
+                        failed = true
+                        releasePlayer()
+                        showDefault()
+                        Toast.makeText(context, R.string.video_error, Toast.LENGTH_SHORT).show()
                     }
                 }
-            }
-            mp.setOnVideoSizeChangedListener { _, w, h ->
-                videoW = w
-                videoH = h
-                fitCenterCrop()
-            }
-            mp.setOnPreparedListener {
-                texture.alpha = 1f
-                it.start()
-            }
-            mp.setOnErrorListener { _, _, _ ->
-                failed = true
-                releasePlayer()
-                showDefault()
-                Toast.makeText(context, R.string.video_error, Toast.LENGTH_SHORT).show()
-                true
-            }
-            mp.prepareAsync()
-            player = mp
+            })
+            p.setMediaItem(MediaItem.fromUri(Uri.parse(src)))
+            p.playWhenReady = true
+            p.prepare()
+            player = p
         } catch (_: Exception) {
             failed = true
             releasePlayer()
@@ -214,7 +211,6 @@ class BackgroundView @JvmOverloads constructor(
 
     private fun releasePlayer() {
         player?.let {
-            try { it.setOnErrorListener(null); it.stop() } catch (_: Exception) {}
             try { it.release() } catch (_: Exception) {}
         }
         player = null

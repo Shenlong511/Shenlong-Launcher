@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import android.widget.Toast
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -41,9 +42,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
@@ -65,6 +68,7 @@ fun SettingsPanel(state: LauncherState, actions: HomeActions, panelWidth: Dp, on
         try { first.requestFocus() } catch (_: Exception) {}
     }
     var urlDialog by remember { mutableStateOf(false) }
+    var donateDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val version = remember {
         try { context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "" }
@@ -161,10 +165,13 @@ fun SettingsPanel(state: LauncherState, actions: HomeActions, panelWidth: Dp, on
             }
             item { ActionRow(stringResource(R.string.set_wifi), null, c[5]) { actions.openWifiSettings() } }
             item { ActionRow(stringResource(R.string.set_system), null, c[4]) { actions.openSystemSettings() } }
+            item { ActionRow(stringResource(R.string.donate), stringResource(R.string.donate_sub), c[1]) { donateDialog = true } }
             item { ActionRow(stringResource(R.string.about), "Shenlong Launcher $version", c[1]) { } }
             item { T(stringResource(R.string.close_hint), 13, Color(0x88FFFFFF)) }
         }
     }
+
+    if (donateDialog) DonateDialog(c[1]) { donateDialog = false }
 
     if (urlDialog) {
         UrlDialog(
@@ -343,6 +350,40 @@ private fun UrlDialog(initial: String, color: Color, onDismiss: () -> Unit, onCo
                 DialogButton(stringResource(R.string.cancel), Neon.colors[3], Modifier.weight(1f)) { onDismiss() }
                 DialogButton(stringResource(R.string.ok), Neon.colors[7], Modifier.weight(1f)) { onConfirm(text.trim()) }
             }
+        }
+    }
+}
+
+private const val DONATE_CARD = "5195377314527450"
+private const val DONATE_CLABE = "638180010171917003"
+
+@Composable
+private fun DonateDialog(color: Color, onDismiss: () -> Unit) {
+    val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        delay(200)
+        try { first.requestFocus() } catch (_: Exception) {}
+    }
+    fun copy(text: String) {
+        clipboard.setText(AnnotatedString(text))
+        Toast.makeText(context, context.getString(R.string.copied), Toast.LENGTH_SHORT).show()
+    }
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        DialogCard(color, 460) {
+            T(stringResource(R.string.donate), 20, bold = true)
+            Spacer(Modifier.height(10.dp))
+            Image(
+                painter = painterResource(R.drawable.donation),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            )
+            Spacer(Modifier.height(12.dp))
+            DialogButton(stringResource(R.string.donate_copy_card), Neon.colors[0], focusRequester = first) { copy(DONATE_CARD) }
+            DialogButton(stringResource(R.string.donate_copy_clabe), Neon.colors[4]) { copy(DONATE_CLABE) }
+            DialogButton(stringResource(R.string.close), Neon.colors[3]) { onDismiss() }
         }
     }
 }

@@ -67,4 +67,9 @@
     <string name="close">Close</string>
     <string name="set_rows_size">Categories size (screen height)</string>
     <string name="rows_full">Full</string>
+    <string name="donate">Support the project</string>
+    <string name="donate_sub">Donation info · copy account numbers</string>
+    <string name="donate_copy_card">Copy account number</string>
+    <string name="donate_copy_clabe">Copy SPEI CLABE</string>
+    <string name="copied">Copied</string>
 </resources>

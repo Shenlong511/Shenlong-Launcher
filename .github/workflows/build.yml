@@ -34,19 +34,19 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 2.1.${{ github.run_number }}
+          VERSION_NAME: 2.2.${{ github.run_number }}
         run: gradle assembleRelease --no-daemon
 
       - name: Renombrar APK
-        run: cp app/build/outputs/apk/release/app-release.apk ShenlongLauncher-v2.1.${{ github.run_number }}.apk
+        run: cp app/build/outputs/apk/release/app-release.apk ShenlongLauncher-v2.2.${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: ShenlongLauncher-apk
-          path: ShenlongLauncher-v2.1.*.apk
+          path: ShenlongLauncher-v2.2.*.apk
 
       - name: Publicar en Releases (solo con tag vX.Y.Z)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: ShenlongLauncher-v2.1.*.apk
+          files: ShenlongLauncher-v2.2.*.apk
